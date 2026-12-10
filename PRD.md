@@ -86,12 +86,12 @@ Content selection and scoring can use explicit, inspectable rules in the browser
 
 ## Delivery and validation
 
-Run small, disposable experiments to answer one question each. The typing interaction and save-upgrade experiments run in parallel. Bring their verified findings together when building the first persistent typing pilot. See the [prototype register](docs/prototypes/README.md) for experiments underway and their outcomes.
+Run small experiments to answer one question each. Observe a learner for questions about the typing interaction. Verify save continuity with repeatable automated scenarios. These can proceed in parallel. See the [prototype register](docs/prototypes/README.md) for the evidence and decisions behind each experiment.
 
-| Prototype | Question to resolve | Evidence to take forward |
+| Area | Question to resolve | Evidence to take forward |
 | --- | --- | --- |
 | Typing interaction | Can a first-time typist find F and J, follow the finger cue, and recover from a wrong key? | Observe a short untimed round. Note which cue worked and where a learner needed an explanation. |
-| Progress across releases | Can a returning learner continue after an update? | With synthetic profiles, save in version one, reload in version two, interrupt an upgrade, and transfer an export to a fresh browser profile. Verify the same counts and resume points. |
+| Progress across releases | Can learners continue after an update or a transfer? | Automate checks for separate learner histories, resume points, rollback and retry, and repeat import. Start with illustrative saves. Run the same learner-facing checks against the first pilot's actual save and restore operations, then keep a representative fixture from each shipped format. |
 | Adaptive practice | Can a child advance quickly and still recover when one key is difficult? | Replay the four learner histories above. Inspect the actual sequence of targets after successes and misses. |
 | Parent insight | Can a parent choose tomorrow's activity from the evidence? | Show a single summary built from synthetic attempts. Ask the parent which key to practise next and why before revealing the suggested activity. |
 | Vocabulary discovery | Does copying a new word and hearing it make for a satisfying round? | Try a handful of home-row words and reviewed clips. Verify that discovery adds exposure and leaves spelling and meaning open for assessment. |
