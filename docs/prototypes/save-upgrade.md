@@ -42,7 +42,7 @@ To run just this suite as the project grows, use `npm test -- tests/save-continu
 
 A clean install of commit `5f0cbed` passed all six tests. In a disposable copy, the reviewer changed a successful import to clear both destination stores before restoring the backup. All six tests still passed. The fresh-transfer and repeat-import checks therefore establish the final contents for an empty or identical destination. They leave open what happens to progress acquired on the destination between imports.
 
-Recommended additional case: after the first import, add a third learner on the destination, re-import the original file, and check that all three learners retain their progress. Distinct learner IDs let this case stand independently of any future decision about two competing saves for the same learner.
+The revised test saves a third learner on the destination after the first import. It checks all three histories and resume points before and after importing the original backup again. Repeating the destructive-import experiment in a disposable copy now fails the final assertion because the third learner is missing. Conflicts between two saves for the same learner remain open until the pilot has real saves.
 
 ## Replay the reviewed prototype
 

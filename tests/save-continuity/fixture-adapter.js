@@ -61,6 +61,12 @@
     return tx.objectStore('profiles').put({ id, resume });
   }
 
+  function saveCurrentLearner(learner) {
+    return transaction(2, currentStores, 'readwrite', tx => {
+      writeLearner(tx, learner);
+    });
+  }
+
   async function openCurrent(afterStaging) {
     const db = await open(2, (db, tx, oldVersion) => {
       db.createObjectStore('profiles', { keyPath: 'id' });
@@ -131,6 +137,6 @@
   }
 
   globalThis.saveAdapter = {
-    seedLegacy, readLegacy, openCurrent, readCurrent, exportText, importText, damagedBackup
+    seedLegacy, readLegacy, openCurrent, readCurrent, saveCurrentLearner, exportText, importText, damagedBackup
   };
 })();

@@ -102,7 +102,7 @@ test('an older reader rejects a newer save and preserves both learners', async (
   expectProgress(await reopenCurrent(page), household);
 });
 
-test('a backup transfers both learners to fresh storage and importing it twice counts each attempt once', async ({ page, destination }) => {
+test('repeat import preserves a destination-only learner and counts each imported attempt once', async ({ page, destination }) => {
   await seed(page);
   await reopenCurrent(page);
   const backup = await page.evaluate(() => saveAdapter.exportText());
@@ -110,8 +110,20 @@ test('a backup transfers both learners to fresh storage and importing it twice c
   expectProgress(await reopenCurrent(destination), []);
   await destination.evaluate(text => saveAdapter.importText(text), backup);
   expectProgress(await reopenCurrent(destination), household);
+
+  const tui = {
+    id: 'p-tui',
+    attempts: [
+      { id: 't-01', skill: 'keys-fj', target: 'f', firstKey: 'j', hintUsed: true, correction: 'f' }
+    ],
+    resume: { round: 'fj-03', target: 'fj', nextIndex: 1 }
+  };
+  await destination.evaluate(learner => saveAdapter.saveCurrentLearner(learner), tui);
+  const allThree = [...household, tui];
+  expectProgress(await reopenCurrent(destination), allThree);
+
   await destination.evaluate(text => saveAdapter.importText(text), backup);
-  expectProgress(await reopenCurrent(destination), household);
+  expectProgress(await reopenCurrent(destination), allThree);
 });
 
 for (const [damage, reason] of [
