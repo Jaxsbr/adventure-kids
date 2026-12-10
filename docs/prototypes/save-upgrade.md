@@ -38,6 +38,12 @@ To run just this suite as the project grows, use `npm test -- tests/save-continu
 
 **Repository check · 11 December 2026** · Six tests passed using Playwright 1.66.0 and its Chromium headless shell on macOS. They compare complete per-learner histories, including distinct attempt IDs, first responses, hints, corrections and resume points. One test aborts a native version-change transaction after a learner’s writes succeed, reopens with the legacy reader and retries the upgrade. Other checks cover reopening, transfer and repeat import. An older reader refused a newer save and both profiles remained readable. Unsupported backup versions and a malformed second learner each left the existing destination profile intact and added no incoming profile. [Executable scenarios](../../tests/save-continuity/save.spec.mjs)
 
+### Independent review · 11 December 2026
+
+A clean install of commit `5f0cbed` passed all six tests. In a disposable copy, the reviewer changed a successful import to clear both destination stores before restoring the backup. All six tests still passed. The fresh-transfer and repeat-import checks therefore establish the final contents for an empty or identical destination. They leave open what happens to progress acquired on the destination between imports.
+
+Recommended additional case: after the first import, add a third learner on the destination, re-import the original file, and check that all three learners retain their progress. Distinct learner IDs let this case stand independently of any future decision about two competing saves for the same learner.
+
 ## Replay the reviewed prototype
 
 The working folder is `../work/adventure-kids-prototypes/save-upgrade/` from the repository root.
